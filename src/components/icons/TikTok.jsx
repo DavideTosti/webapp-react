@@ -1,7 +1,7 @@
 export default function TikTok() {
   return (
     <div className="p-2 rounded-md cursor-pointer hover:text-[#FBB2CB] hover:scale-110 transition-all duration-300">
-      <a href="https://vm.tiktok.com/ZN856fGWL/">
+      <a href="https://vm.tiktok.com/ZN856fGWL/" target="_blank">
         <svg
           role="img"
           viewBox="0 0 24 24"

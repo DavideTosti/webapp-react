@@ -1,15 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import AboutUs from "./pages/AboutUs";
+import AboutUsPage from "./pages/AboutUsPage";
 import FullPageLayout from "./components/layout/FullPageLayout";
-import Avventure from "./pages/Avventure";
+import AvventurePage from "./pages/AvventurePage";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<FullPageLayout />}>
-          <Route path="/" element={<AboutUs />} />
-          <Route path="/avventure" element={<Avventure />} />
+          <Route path="/" element={<AboutUsPage />} />
+          <Route path="/avventure" element={<AvventurePage />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,6 +1,6 @@
-export default function AboutUs() {
+export default function AboutUsPage() {
   return (
-    <main className="bg-[#002021] min-h-screen text-[#d4f3f5ff] py-10 px-5 flex flex-col items-center gap-5">
+    <div className="flex flex-col items-center gap-5">
       <img
         src="../assets/placeholder.jpg"
         alt="immagine-di-gruppo"
@@ -32,6 +32,6 @@ export default function AboutUs() {
         </p>
       </div>
       <p>dettagli dei giocatori</p>
-    </main>
+    </div>
   );
 }
