@@ -1,7 +1,28 @@
 @import "tailwindcss";
 
-/* animazione navlink */
+/* Larghezza scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
 
+/* Sfondo della scrollbar */
+::-webkit-scrollbar-track {
+  background: #002222;
+}
+
+/* Barra mobile */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #35bfc0, #713c58);
+  border-radius: 10px;
+  border: 2px solid #002222;
+}
+
+/* Hover sulla barra */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #a7f5f5, #c07d95);
+}
+
+/* animazione navlink */
 @keyframes flagBg {
   /* 5 keyframe con forme molto diverse = movimento caotico e imprevedibile */
   0% {
