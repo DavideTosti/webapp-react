@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* animazione navlink */
+
+@keyframes flagBg {
+  /* 5 keyframe con forme molto diverse = movimento caotico e imprevedibile */
+  0% {
+    clip-path: polygon(
+      0% 0%,
+      56% 0%,
+      70% 7%,
+      100% 18%,
+      76% 32%,
+      54% 40%,
+      68% 50%,
+      100% 60%,
+      73% 72%,
+      50% 78%,
+      66% 85%,
+      100% 93%,
+      70% 100%,
+      0% 100%
+    );
+    opacity: 0.78;
+  }
+  22% {
+    clip-path: polygon(
+      0% 0%,
+      48% 0%,
+      62% 10%,
+      100% 24%,
+      64% 42%,
+      42% 50%,
+      60% 56%,
+      100% 68%,
+      65% 80%,
+      56% 85%,
+      72% 88%,
+      100% 96%,
+      62% 100%,
+      0% 100%
+    );
+    opacity: 0.92;
+  }
+  45% {
+    clip-path: polygon(
+      0% 0%,
+      62% 0%,
+      80% 5%,
+      100% 13%,
+      82% 26%,
+      60% 35%,
+      78% 44%,
+      100% 54%,
+      80% 65%,
+      46% 73%,
+      60% 80%,
+      100% 90%,
+      76% 100%,
+      0% 100%
+    );
+    opacity: 0.85;
+  }
+  70% {
+    clip-path: polygon(
+      0% 0%,
+      44% 0%,
+      60% 12%,
+      100% 28%,
+      58% 46%,
+      44% 54%,
+      64% 60%,
+      100% 72%,
+      62% 82%,
+      54% 86%,
+      68% 90%,
+      100% 97%,
+      58% 100%,
+      0% 100%
+    );
+    opacity: 0.95;
+  }
+  100% {
+    clip-path: polygon(
+      0% 0%,
+      56% 0%,
+      70% 7%,
+      100% 18%,
+      76% 32%,
+      54% 40%,
+      68% 50%,
+      100% 60%,
+      73% 72%,
+      50% 78%,
+      66% 85%,
+      100% 93%,
+      70% 100%,
+      0% 100%
+    );
+    opacity: 0.78;
+  }
+}
+
+.flag-bg {
+  animation: flagBg 1.6s ease-in-out infinite;
+}
+
+@keyframes particleDrift {
+  0% {
+    transform: translateX(0) translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(30px) translateY(var(--yDrift, 0px)) scale(0);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleDrift linear forwards;
+}
