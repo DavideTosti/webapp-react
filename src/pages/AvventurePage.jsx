@@ -1,23 +1,32 @@
 import { useEffect } from "react";
 import { useState } from "react";
+import { backendAPI } from "../libs/vars";
+import Loader from "../components/ui/Loader";
 
 export default function AvventurePage() {
   //fetch delle avventure
   const [avventure, setAvventure] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     async function fetchAvventure() {
-      const rispostaFetch = await fetch("http://localhost:3000/avventure");
+      setIsLoading(true);
+
+      const rispostaFetch = await fetch(`${backendAPI}avventure`);
 
       const listaAvventure = await rispostaFetch.json();
       console.log(listaAvventure);
       setAvventure(listaAvventure);
+
+      setIsLoading(false);
     }
     fetchAvventure();
   }, []);
   return (
     <div className="flex flex-col items-start gap-5">
       {/**div contenitore principale */}
+
+      {isLoading && <Loader />}
 
       {/**card per ogni avventura */}
       {avventure.map((avventura) => (
