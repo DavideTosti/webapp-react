@@ -8,13 +8,42 @@ export default function AvventurePage() {
   useEffect(() => {
     async function fetchAvventure() {
       const rispostaFetch = await fetch("http://localhost:3000/avventure");
+
       const listaAvventure = await rispostaFetch.json();
+      console.log(listaAvventure);
       setAvventure(listaAvventure);
     }
+    fetchAvventure();
   }, []);
   return (
-    <div className="flex flex-col items-center gap-5">
-      <p>sezione con tutte le avventure visibili</p>
+    <div className="flex flex-col items-start gap-5">
+      {/**div contenitore principale */}
+
+      {/**card per ogni avventura */}
+      {avventure.map((avventura) => (
+        <card className="flex flex-col items-start gap-5 w-full">
+          <div className="flex flex-row items-start gap-5">
+            <img src="../assets/placeholder.jpg" alt="copertina avventura" />
+            <div key={avventura.id} className="flex flex-col grow">
+              <h3 className="text-[#DD97B0] text-3xl uppercase pb-5">
+                {avventura.titoloAvventura}
+              </h3>
+              <div className="flex flex-row  gap-5 pb-5">
+                <p className="underline text-[#7DD5D9]">
+                  {avventura.sistemaGioco}
+                </p>
+                <p className="underline text-[#7DD5D9]">{avventura.status}</p>
+              </div>
+              <p className="py-5">{avventura.descrizioneAvventura}</p>
+            </div>
+          </div>
+
+          <div className="relative w-full">
+            <div className="h-[3px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[3px] opacity-100" />
+          </div>
+        </card>
+      ))}
     </div>
   );
 }
