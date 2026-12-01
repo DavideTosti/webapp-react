@@ -1,0 +1,60 @@
+import { useEffect } from "react";
+import { useState } from "react";
+import { useParams } from "react-router";
+import { backendAPI } from "../libs/vars";
+import Loader from "../components/ui/Loader";
+import Alert from "../components/ui/Alert";
+
+export default function SingolaAvventuraPage() {
+  const { slugAvventura } = useParams();
+
+  const [avventura, setAvventura] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchAvventura() {
+      try {
+        setIsLoading(true);
+
+        const response = await fetch(`${backendAPI}avventure/${slugAvventura}`);
+        if (!response.ok) {
+          throw new Error("Errore nel recupero dell'avventura");
+        }
+
+        const datiAvventura = await response.json();
+        setAvventura(datiAvventura);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchAvventura();
+  }, [slugAvventura]);
+  return (
+    <section>
+      {isLoading && <Loader />}
+      {error && <Alert type="error">{error}</Alert>}
+      {avventura && (
+        <div>
+          <div className="flex flex-row gap-5 justify-between">
+            <h2>{avventura.titoloAvventura}</h2>
+            <div className="flex flex-row  gap-5 pb-5">
+              <p className="underline text-[#7DD5D9]">
+                {avventura.sistemaGioco}
+              </p>
+              <p className="underline text-[#7DD5D9]">{avventura.status}</p>
+            </div>
+          </div>
+          <img
+            src="../assets/placeholder.jpg"
+            alt="copertina avventura"
+            className="w-full"
+          />
+          <p className="pt-5">{avventura.descrizioneAvventura}</p>
+        </div>
+      )}
+    </section>
+  );
+}

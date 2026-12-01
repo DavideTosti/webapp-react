@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useState } from "react";
 import { backendAPI } from "../libs/vars";
 import Loader from "../components/ui/Loader";
+import { Link } from "react-router";
 
 export default function AvventurePage() {
   //fetch delle avventure
@@ -15,7 +16,6 @@ export default function AvventurePage() {
       const rispostaFetch = await fetch(`${backendAPI}avventure`);
 
       const listaAvventure = await rispostaFetch.json();
-      console.log(listaAvventure);
       setAvventure(listaAvventure);
 
       setIsLoading(false);
@@ -31,12 +31,18 @@ export default function AvventurePage() {
       {/**card per ogni avventura */}
       {avventure.map((avventura) => (
         <card className="flex flex-col items-start gap-5 w-full">
+          <div className="relative w-full">
+            <div className="h-[3px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[3px] opacity-100" />
+          </div>
           <div className="flex flex-row items-start gap-5">
             <img src="../assets/placeholder.jpg" alt="copertina avventura" />
             <div key={avventura.id} className="flex flex-col grow">
-              <h3 className="text-[#DD97B0] text-3xl uppercase pb-5">
-                {avventura.titoloAvventura}
-              </h3>
+              <Link to={`/avventure/${avventura.slugAvventura}`}>
+                <h3 className="text-[#DD97B0] text-3xl uppercase pb-5">
+                  {avventura.titoloAvventura}
+                </h3>
+              </Link>
               <div className="flex flex-row  gap-5 pb-5">
                 <p className="underline text-[#7DD5D9]">
                   {avventura.sistemaGioco}
@@ -45,11 +51,6 @@ export default function AvventurePage() {
               </div>
               <p className="py-5">{avventura.descrizioneAvventura}</p>
             </div>
-          </div>
-
-          <div className="relative w-full">
-            <div className="h-[3px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[3px] opacity-100" />
           </div>
         </card>
       ))}
