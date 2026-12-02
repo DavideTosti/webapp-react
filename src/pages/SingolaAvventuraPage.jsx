@@ -1,12 +1,14 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useParams } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { backendAPI } from "../libs/vars";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
 
 export default function SingolaAvventuraPage() {
   const { slugAvventura } = useParams();
+
+  const navigate = useNavigate();
 
   const [avventura, setAvventura] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -19,7 +21,12 @@ export default function SingolaAvventuraPage() {
 
         const response = await fetch(`${backendAPI}avventure/${slugAvventura}`);
         if (!response.ok) {
-          throw new Error("Errore nel recupero dell'avventura");
+          if (response.status === 404 || response.status === 400) {
+            navigate("/404");
+            return;
+          } else {
+            throw new Error("Errore nel recupero dell'avventura");
+          }
         }
 
         const datiAvventura = await response.json();
@@ -31,7 +38,7 @@ export default function SingolaAvventuraPage() {
       }
     }
     fetchAvventura();
-  }, [slugAvventura]);
+  }, [slugAvventura, navigate]);
   return (
     <section>
       {isLoading && <Loader />}

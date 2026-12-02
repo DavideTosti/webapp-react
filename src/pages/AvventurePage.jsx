@@ -27,7 +27,9 @@ export default function AvventurePage() {
       {/**div contenitore principale */}
 
       {isLoading && <Loader />}
-
+      <div className="">
+        <Link to={"/avventure/nuova-avventura"}>Crea nuova avventura</Link>
+      </div>
       {/**card per ogni avventura */}
       {avventure.map((avventura) => (
         <card className="flex flex-col items-start gap-5 w-full">

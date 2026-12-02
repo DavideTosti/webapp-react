@@ -4,6 +4,7 @@ import FullPageLayout from "./components/layout/FullPageLayout";
 import AvventurePage from "./pages/AvventurePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import SingolaAvventuraPage from "./pages/SingolaAvventuraPage";
+import NuovaAvventuraPage from "./pages/NuovaAvventuraPage";
 
 function App() {
   return (
@@ -12,6 +13,10 @@ function App() {
         <Route element={<FullPageLayout />}>
           <Route path="/" element={<AboutUsPage />} />
           <Route path="/avventure" element={<AvventurePage />} />
+          <Route
+            path="/avventure/nuova-avventura"
+            element={<NuovaAvventuraPage />}
+          />
           <Route
             path="/avventure/:slugAvventura"
             element={<SingolaAvventuraPage />}
