@@ -14,10 +14,16 @@ export default function NuovoEpisodioPage() {
       [event.target.name]: event.target.value,
     }));
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    console.log(fields);
+  };
+
   return (
     <section className="flex flex-col items-start w-full">
       <h2 className="titolo secondario mb-5">Nuovo Episodio</h2>
-      <form method="post" className="flex flex-col gap-5 w-full">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
         <div className="flex flex-row gap-5">
           <div className="flex flex-col gap-2 w-9/10 justify-end">
             <label htmlFor="titoloEpisodio">Titolo dell'Episodio</label>
@@ -55,13 +61,15 @@ export default function NuovoEpisodioPage() {
           ></textarea>
         </div>
         <div className="flex flex-col gap-2 w-full">
-          <label htmlFor="descrizioneEpisodio">Descrizione dell'Episodio</label>
+          <label htmlFor="descrizioneCompletaEpisodio">
+            Descrizione completa dell'Episodio
+          </label>
           <textarea
-            name="descrizioneEpisodio"
-            id="descrizioneEpisodio"
+            name="descrizioneCompletaEpisodio"
+            id="descrizioneCompletaEpisodio"
             rows={6}
             className="border border-[#fbb2cb] p-2 rounded-2xl"
-            value={fields.descrizioneEpisodio}
+            value={fields.descrizioneCompletaEpisodio}
             onChange={handleChange}
           ></textarea>
         </div>
@@ -76,6 +84,9 @@ export default function NuovoEpisodioPage() {
             onChange={handleChange}
           />
         </div>
+        <button type="submit" className="btn " onSubmit={handleSubmit}>
+          Crea episodio
+        </button>
       </form>
     </section>
   );
