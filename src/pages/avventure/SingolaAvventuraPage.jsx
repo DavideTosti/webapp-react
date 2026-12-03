@@ -4,6 +4,7 @@ import { useParams, useNavigate, Link } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
+import EpisodiPage from "../episodi/EpisodiPage";
 
 export default function SingolaAvventuraPage() {
   const { slugAvventura } = useParams();
@@ -58,23 +59,7 @@ export default function SingolaAvventuraPage() {
             className="w-full rounded-md"
           />
           <p className="pt-5">{avventura.descrizioneAvventura}</p>
-          <h3 className="titolo secondario mt-5">Episodi</h3>
-          <ul className="flex flex-col gap-5 mt-5">
-            {avventura.episodi.map((episodio) => (
-              <li key={episodio.id}>
-                <Link
-                  to={`/avventure/${slugAvventura}/episodi/${episodio.slugEpisodio}`}
-                  className="text-2xl secondario "
-                >
-                  <span className="aside-blue">
-                    {episodio.numeroEpisodio}.{" "}
-                  </span>
-                  {episodio.titoloEpisodio}
-                </Link>
-                <p>{episodio.riassuntoEpisodio}</p>
-              </li>
-            ))}
-          </ul>
+          <EpisodiPage avventura={avventura} />
         </>
       )}
     </section>

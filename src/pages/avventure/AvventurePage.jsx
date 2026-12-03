@@ -17,7 +17,6 @@ export default function AvventurePage() {
 
       const listaAvventure = await rispostaFetch.json();
       setAvventure(listaAvventure);
-      console.log(listaAvventure);
       setIsLoading(false);
     }
     fetchAvventure();
