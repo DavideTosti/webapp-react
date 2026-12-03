@@ -4,11 +4,11 @@ export default function AboutUsPage() {
       <img
         src="../assets/placeholder.jpg"
         alt="immagine-di-gruppo"
-        className="w-[80%] aspect-[16/5] rounded-sm"
+        className="w-[80%] aspect-[16/5] rounded-md"
       />
       <div className="mb-[40px]">
-        <h2 className="text-[#FBB2CB] text-4xl font-medium mb-5">Chi siamo</h2>
-        <p>
+        <h2 className="titolo secondario">Chi siamo</h2>
+        <p className="testo">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
           minim veniam, quis nostrud exercitation ullamco laboris nisi ut

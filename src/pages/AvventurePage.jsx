@@ -28,28 +28,31 @@ export default function AvventurePage() {
 
       {isLoading && <Loader />}
       <div className="">
-        <Link to={"/avventure/nuova-avventura"}>Crea nuova avventura</Link>
+        <Link
+          to={"/avventure/nuova-avventura"}
+          className="testo secondario uppercase underline"
+        >
+          Crea nuova avventura
+        </Link>
       </div>
       {/**card per ogni avventura */}
       {avventure.map((avventura) => (
         <card className="flex flex-col items-start gap-5 w-full">
           <div className="relative w-full">
-            <div className="h-[3px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[3px] opacity-100" />
+            <div className="h-[2px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[5px] opacity-100" />
           </div>
           <div className="flex flex-row items-start gap-5">
             <img src="../assets/placeholder.jpg" alt="copertina avventura" />
             <div key={avventura.id} className="flex flex-col grow">
               <Link to={`/avventure/${avventura.slugAvventura}`}>
-                <h3 className="text-[#DD97B0] text-3xl uppercase pb-5">
+                <h3 className="titolo secondario text-3xl uppercase pb-5">
                   {avventura.titoloAvventura}
                 </h3>
               </Link>
-              <div className="flex flex-row  gap-5 pb-5">
-                <p className="underline text-[#7DD5D9]">
-                  {avventura.sistemaGioco}
-                </p>
-                <p className="underline text-[#7DD5D9]">{avventura.status}</p>
+              <div className="flex flex-row gap-5 pb-5 underline aside-blue">
+                <p>{avventura.sistemaGioco}</p>
+                <p>{avventura.status}</p>
               </div>
               <p className="py-5">{avventura.descrizioneAvventura}</p>
             </div>

@@ -44,23 +44,37 @@ export default function SingolaAvventuraPage() {
       {isLoading && <Loader />}
       {error && <Alert type="error">{error}</Alert>}
       {avventura && (
-        <div>
-          <div className="flex flex-row gap-5 justify-between">
-            <h2>{avventura.titoloAvventura}</h2>
-            <div className="flex flex-row  gap-5 pb-5">
-              <p className="underline text-[#7DD5D9]">
-                {avventura.sistemaGioco}
-              </p>
-              <p className="underline text-[#7DD5D9]">{avventura.status}</p>
+        <>
+          <div className="flex flex-row gap-5 justify-between mb-5 items-end">
+            <h2 className="titolo secondario uppercase">
+              {avventura.titoloAvventura}
+            </h2>
+            <div className="flex flex-row gap-5 items-end underline aside-blue">
+              <p>{avventura.sistemaGioco}</p>
+              <p>{avventura.status}</p>
             </div>
           </div>
           <img
             src="../assets/placeholder.jpg"
             alt="copertina avventura"
-            className="w-full"
+            className="w-full rounded-md"
           />
           <p className="pt-5">{avventura.descrizioneAvventura}</p>
-        </div>
+          <h3 className="titolo secondario uppercase mt-5">Episodi</h3>
+          <ul className="flex flex-col gap-5 mt-5">
+            {avventura.episodi.map((episodio) => (
+              <li key={episodio.id}>
+                <h3 className="testo secondario ">
+                  <span className="aside-blue">
+                    {episodio.numeroEpisodio}.{" "}
+                  </span>
+                  {episodio.titoloEpisodio}
+                </h3>
+                <p>{episodio.riassuntoEpisodio}</p>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   );

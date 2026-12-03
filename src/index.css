@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+.titolo {
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.testo {
+  font-size: 18px;
+  font-weight: 200;
+}
+.primario {
+  color: #bcfcff;
+}
+.secondario {
+  color: #fbb2cb;
+}
+
+.aside-blue {
+  color: #79d1d5;
+}
 /* Larghezza scrollbar */
 ::-webkit-scrollbar {
   width: 10px;

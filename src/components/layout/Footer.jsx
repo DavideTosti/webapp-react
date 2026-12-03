@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="h-[3px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[3px] opacity-100" />
       </div>
-      <footer className="bg-gradient-to-tr from-[#208387] to-[#4f1e33] p-5 flex flex-col gap-5 items-center text-[#BCFCFF]">
+      <footer className="bg-gradient-to-tr from-[#208387] to-[#4f1e33] p-5 flex flex-col gap-5 items-center primario">
         <ul className="flex gap-5">
           <li>
             <Twitch />
