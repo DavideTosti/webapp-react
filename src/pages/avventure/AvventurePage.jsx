@@ -17,7 +17,7 @@ export default function AvventurePage() {
 
       const listaAvventure = await rispostaFetch.json();
       setAvventure(listaAvventure);
-
+      console.log(listaAvventure);
       setIsLoading(false);
     }
     fetchAvventure();
@@ -44,17 +44,20 @@ export default function AvventurePage() {
           </div>
           <div className="flex flex-row items-start gap-5">
             <img src="../assets/placeholder.jpg" alt="copertina avventura" />
-            <div key={avventura.id} className="flex flex-col grow">
+            <div key={avventura.id} className="flex flex-col grow gap-5">
               <Link to={`/avventure/${avventura.slugAvventura}`}>
-                <h3 className="titolo secondario text-3xl uppercase pb-5">
+                <h3 className="titolo secondario text-3xl">
                   {avventura.titoloAvventura}
                 </h3>
               </Link>
-              <div className="flex flex-row gap-5 pb-5 underline aside-blue">
+              <div className="flex flex-row gap-5 underline aside-blue">
                 <p>{avventura.sistemaGioco}</p>
                 <p>{avventura.status}</p>
               </div>
-              <p className="py-5">{avventura.descrizioneAvventura}</p>
+              <p className="secondario">
+                Numero episodi: {avventura.episodi?.length ?? 0}
+              </p>
+              <p>{avventura.descrizioneAvventura}</p>
             </div>
           </div>
         </card>

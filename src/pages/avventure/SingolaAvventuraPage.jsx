@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
@@ -46,9 +46,7 @@ export default function SingolaAvventuraPage() {
       {avventura && (
         <>
           <div className="flex flex-row gap-5 justify-between mb-5 items-end">
-            <h2 className="titolo secondario uppercase">
-              {avventura.titoloAvventura}
-            </h2>
+            <h2 className="titolo secondario">{avventura.titoloAvventura}</h2>
             <div className="flex flex-row gap-5 items-end underline aside-blue">
               <p>{avventura.sistemaGioco}</p>
               <p>{avventura.status}</p>
@@ -60,16 +58,19 @@ export default function SingolaAvventuraPage() {
             className="w-full rounded-md"
           />
           <p className="pt-5">{avventura.descrizioneAvventura}</p>
-          <h3 className="titolo secondario uppercase mt-5">Episodi</h3>
+          <h3 className="titolo secondario mt-5">Episodi</h3>
           <ul className="flex flex-col gap-5 mt-5">
             {avventura.episodi.map((episodio) => (
               <li key={episodio.id}>
-                <h3 className="testo secondario ">
+                <Link
+                  to={`/avventure/${slugAvventura}/episodi/${episodio.slugEpisodio}`}
+                  className="text-2xl secondario "
+                >
                   <span className="aside-blue">
                     {episodio.numeroEpisodio}.{" "}
                   </span>
                   {episodio.titoloEpisodio}
-                </h3>
+                </Link>
                 <p>{episodio.riassuntoEpisodio}</p>
               </li>
             ))}
