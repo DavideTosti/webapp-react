@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import AboutUsPage from "./pages/AboutUsPage";
 import FullPageLayout from "./components/layout/FullPageLayout";
-import AvventurePage from "./pages/AvventurePage";
 import NotFoundPage from "./pages/NotFoundPage";
-import SingolaAvventuraPage from "./pages/SingolaAvventuraPage";
-import NuovaAvventuraPage from "./pages/NuovaAvventuraPage";
+import AvventurePage from "./pages/avventure/AvventurePage";
+import SingolaAvventuraPage from "./pages/avventure/SingolaAvventuraPage";
+import NuovaAvventuraPage from "./pages/avventure/NuovaAvventuraPage";
 
 function App() {
   return (

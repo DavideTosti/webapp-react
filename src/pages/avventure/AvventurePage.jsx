@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { backendAPI } from "../libs/vars";
-import Loader from "../components/ui/Loader";
+import { backendAPI } from "../../libs/vars";
+import Loader from "../../components/ui/Loader";
 import { Link } from "react-router";
 
 export default function AvventurePage() {

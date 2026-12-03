@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router";
-import { backendAPI } from "../libs/vars";
-import Loader from "../components/ui/Loader";
-import Alert from "../components/ui/Alert";
+import { backendAPI } from "../../libs/vars";
+import Loader from "../../components/ui/Loader";
+import Alert from "../../components/ui/Alert";
 
 export default function SingolaAvventuraPage() {
   const { slugAvventura } = useParams();
