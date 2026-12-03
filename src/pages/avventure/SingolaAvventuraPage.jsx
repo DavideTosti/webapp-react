@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useParams, useNavigate, Link } from "react-router";
+import { useParams, useNavigate } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
@@ -59,7 +59,7 @@ export default function SingolaAvventuraPage() {
             className="w-full rounded-md"
           />
           <p className="pt-5">{avventura.descrizioneAvventura}</p>
-          <EpisodiPage avventura={avventura} />
+          <EpisodiPage />
         </>
       )}
     </section>
