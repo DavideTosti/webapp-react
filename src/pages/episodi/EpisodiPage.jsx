@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams, useNavigate } from "react-router";
+import { Link, useParams } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 
@@ -44,7 +44,7 @@ export default function EpisodiPage() {
         ))}
       </ul>
       <Link
-        to={`/avventure/${slugAvventura}/episodi/nuovo`}
+        to={`/avventure/${slugAvventura}/episodi/nuovo-episodio`}
         className="btn aside-blue underline"
       >
         Aggiungi episodio
