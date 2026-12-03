@@ -13,10 +13,10 @@ export default function EpisodiPage() {
     async function fetchEpisodi() {
       setIsLoading(true);
 
-      const responeEpisodi = await fetch(
+      const responseEpisodi = await fetch(
         `${backendAPI}avventure/${slugAvventura}/episodi`,
       );
-      const datiEpisodi = await responeEpisodi.json();
+      const datiEpisodi = await responseEpisodi.json();
       setEpisodi(datiEpisodi);
 
       setIsLoading(false);
