@@ -1,5 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
+import { backendAPI } from "../../libs/vars";
 export default function NuovaAvventuraPage() {
+  const navigate = useNavigate();
+
   const [fields, setFields] = useState({
     titoloAvventura: "",
     descrizioneAvventura: "",
@@ -13,10 +17,26 @@ export default function NuovaAvventuraPage() {
       [event.target.name]: event.target.value,
     }));
 
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const response = await fetch(`${backendAPI}avventure`, {
+      method: "POST",
+      body: JSON.stringify(fields),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const dati = await response.json();
+
+    navigate(`/avventure/${dati.slugAvventura}`);
+  };
+
   return (
     <section className="flex flex-col items-start w-full">
       <h2 className="titolo secondario mb-5">Nuova Avventura</h2>
-      <form method="post" className="flex flex-col gap-5 w-full">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
         <div className="flex flex-col gap-2 w-full">
           <label htmlFor="titoloAvventura">Titolo dell'Avventura</label>
           <input
@@ -81,6 +101,9 @@ export default function NuovaAvventuraPage() {
             </option>
           </select>
         </div>
+        <button type="submit" className="btn ">
+          Crea avventura
+        </button>
       </form>
     </section>
   );

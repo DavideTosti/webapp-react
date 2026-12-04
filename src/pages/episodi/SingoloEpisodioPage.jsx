@@ -57,7 +57,7 @@ export default function SingoloEpisodioPage() {
               alt="copertina episodio"
               className="w-full rounded-md"
             />
-            <div className="flex flex-col gap-5 items-end primario">
+            <div className="flex flex-col gap-5 items-start primario">
               <p>{episodio.riassuntoEpisodio}</p>
               <p>{episodio.descrizioneCompletaEpisodio}</p>
             </div>

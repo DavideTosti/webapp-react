@@ -1,5 +1,12 @@
 import { useState } from "react";
+import { backendAPI } from "../../libs/vars";
+import { useNavigate, useParams } from "react-router";
+
 export default function NuovoEpisodioPage() {
+  const { slugAvventura } = useParams();
+
+  const navigate = useNavigate();
+
   const [fields, setFields] = useState({
     titoloEpisodio: "",
     numeroEpisodio: 1,
@@ -14,10 +21,23 @@ export default function NuovoEpisodioPage() {
       [event.target.name]: event.target.value,
     }));
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
-    console.log(fields);
+    const response = await fetch(
+      `${backendAPI}avventure/${slugAvventura}/episodi`,
+      {
+        method: "POST",
+        body: JSON.stringify(fields),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      },
+    );
+
+    const dati = await response.json();
+
+    navigate(`/avventure/${slugAvventura}/episodi/${dati.slugEpisodio}`);
   };
 
   return (
@@ -84,7 +104,7 @@ export default function NuovoEpisodioPage() {
             onChange={handleChange}
           />
         </div>
-        <button type="submit" className="btn " onSubmit={handleSubmit}>
+        <button type="submit" className="btn ">
           Crea episodio
         </button>
       </form>
