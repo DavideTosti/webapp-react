@@ -49,7 +49,7 @@ export default function SingolaAvventuraPage() {
         <>
           <div>
             <p>Modifica avventura</p>
-            <CancellaAvventura titoloEpisodio={avventura.titoloAvventura} />
+            <CancellaAvventura titoloAvventura={avventura.titoloAvventura} />
           </div>
           <div className="flex flex-row gap-5 justify-between mb-5 items-end">
             <h2 className="titolo secondario">{avventura.titoloAvventura}</h2>

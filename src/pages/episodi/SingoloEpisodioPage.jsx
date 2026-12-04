@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
@@ -54,7 +54,11 @@ export default function SingoloEpisodioPage() {
               {episodio.titoloEpisodio}
             </h2>
             <div>
-              <p>Modifica episodio</p>
+              <Link
+                to={`/avventure/${slugAvventura}/episodi/${slugEpisodio}/modifica-episodio`}
+              >
+                <p>Modifica episodio</p>
+              </Link>
               <CancellaEpisodio titoloEpisodio={episodio.titoloEpisodio} />
             </div>
             <img
