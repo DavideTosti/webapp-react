@@ -5,6 +5,7 @@ import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
 import EpisodiPage from "../episodi/EpisodiPage";
+import CancellaAvventura from "../../components/feature/CancellaAvventura";
 
 export default function SingolaAvventuraPage() {
   const { slugAvventura } = useParams();
@@ -46,6 +47,10 @@ export default function SingolaAvventuraPage() {
       {error && <Alert type="error">{error}</Alert>}
       {avventura && (
         <>
+          <div>
+            <p>Modifica avventura</p>
+            <CancellaAvventura titoloEpisodio={avventura.titoloAvventura} />
+          </div>
           <div className="flex flex-row gap-5 justify-between mb-5 items-end">
             <h2 className="titolo secondario">{avventura.titoloAvventura}</h2>
             <div className="flex flex-row gap-5 items-end underline aside-blue">
