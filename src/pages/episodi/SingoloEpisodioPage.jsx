@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
+import CancellaEpisodio from "../../components/feature/CancellaEpisodio";
 
 export default function SingoloEpisodioPage() {
   const { slugAvventura, slugEpisodio } = useParams();
@@ -52,6 +53,10 @@ export default function SingoloEpisodioPage() {
               <span className="aside-blue">{episodio.numeroEpisodio}. </span>
               {episodio.titoloEpisodio}
             </h2>
+            <div>
+              <p>Modifica episodio</p>
+              <CancellaEpisodio titoloEpisodio={episodio.titoloEpisodio} />
+            </div>
             <img
               src="../../../assets/placeholder.jpg"
               alt="copertina episodio"
