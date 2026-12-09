@@ -82,6 +82,22 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
         />
       </div>
       <div className="flex flex-col gap-2 w-full">
+        <label htmlFor="immagineAvventura">Immagine dell'Avventura</label>
+        <input
+          type="file"
+          name="immagineAvventura"
+          id="immagineAvventura"
+          className="border border-[#fbb2cb] p-2 rounded-2xl"
+          accept="image/*"
+          onChange={(event) =>
+            setFields((precedenti) => ({
+              ...precedenti,
+              immagineAvventura: event.target.files[0],
+            }))
+          }
+        />
+      </div>
+      <div className="flex flex-col gap-2 w-full">
         <label htmlFor="descrizioneAvventura">Descrizione dell'Avventura</label>
         <textarea
           name="descrizioneAvventura"
