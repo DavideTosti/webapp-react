@@ -14,6 +14,7 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
     riassuntoEpisodio: "",
     descrizioneCompletaEpisodio: "",
     linkEpisodio: "",
+    immagineEpisodio: null,
   });
 
   useEffect(() => {

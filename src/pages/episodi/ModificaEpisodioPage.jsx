@@ -9,6 +9,7 @@ export default function ModificaEpisodioPage() {
       <h2 className="titolo secondario mb-5">
         Modifica Episodio: {slugEpisodio}
       </h2>
+      <h2 className="titolo secondario mb-5">Avventura: {slugAvventura}</h2>
       <FormEpisodio episodioDaAggiornare={slugEpisodio} />
     </section>
   );

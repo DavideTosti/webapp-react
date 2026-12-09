@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useNavigate, Link } from "react-router";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
@@ -48,7 +48,9 @@ export default function SingolaAvventuraPage() {
       {avventura && (
         <>
           <div>
-            <p>Modifica avventura</p>
+            <Link to={`/avventure/${slugAvventura}/modifica-avventura`}>
+              <p>Modifica avventura</p>
+            </Link>
             <CancellaAvventura titoloAvventura={avventura.titoloAvventura} />
           </div>
           <div className="flex flex-row gap-5 justify-between mb-5 items-end">

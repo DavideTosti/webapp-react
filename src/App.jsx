@@ -8,6 +8,7 @@ import NuovaAvventuraPage from "./pages/avventure/NuovaAvventuraPage";
 import SingoloEpisodioPage from "./pages/episodi/SingoloEpisodioPage";
 import NuovoEpisodioPage from "./pages/episodi/NuovoEpisodioPage";
 import ModificaEpisodioPage from "./pages/episodi/ModificaEpisodioPage";
+import ModificaAvventuraPage from "./pages/avventure/ModificaAvventuraPage";
 
 function App() {
   return (
@@ -25,9 +26,10 @@ function App() {
             element={<SingolaAvventuraPage />}
           />
 
-          {/* <Route  path="/avventure/:slugAvventura/modifica-avventura"
+          <Route
+            path="/avventure/:slugAvventura/modifica-avventura"
             element={<ModificaAvventuraPage />}
-          /> */}
+          />
 
           <Route
             path="/avventure/:slugAvventura/episodi/:slugEpisodio"
