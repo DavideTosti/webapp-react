@@ -129,6 +129,7 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
                 }))
               }
             />
+
             <button
               type="button"
               onClick={() => {
@@ -181,7 +182,7 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
         />
       </div>
       <button type="submit" className="btn ">
-        {episodioDaAggiornare ? "Aggiorna episodio" : "Crea episodio"}
+        {episodioDaAggiornare ? "Aggiorna" : "Crea"} episodio
       </button>
     </form>
   );

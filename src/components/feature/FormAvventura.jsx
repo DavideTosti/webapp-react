@@ -114,6 +114,7 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
                 }))
               }
             />
+
             <button
               type="button"
               onClick={() => {
@@ -182,7 +183,7 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
         </select>
       </div>
       <button type="submit" className="btn ">
-        {avventuraDaAggiornare ? "Aggiorna avventura" : "Crea avventura"}
+        {avventuraDaAggiornare ? "Aggiorna" : "Crea"} avventura
       </button>
     </form>
   );
