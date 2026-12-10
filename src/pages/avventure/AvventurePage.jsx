@@ -41,8 +41,18 @@ export default function AvventurePage() {
             <div className="h-[2px] bg-gradient-to-r from-[#79D1D5] to-[#C07D95] relative z-10" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#79D1D5] to-[#C07D95] blur-[5px] opacity-100" />
           </div>
+
           <div className="flex flex-row items-start gap-5">
-            <img src="../assets/placeholder.jpg" alt="copertina avventura" />
+            <img
+              src={
+                avventura.immagineAvventura
+                  ? backendAPI + avventura.immagineAvventura
+                  : "/assets/placeholder.jpg"
+              }
+              alt={avventura.titoloAvventura}
+              className="w-50"
+            />
+
             <div key={avventura.id} className="flex flex-col grow gap-5">
               <Link to={`/avventure/${avventura.slugAvventura}`}>
                 <h3 className="titolo secondario text-3xl">

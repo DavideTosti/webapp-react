@@ -60,11 +60,17 @@ export default function SingolaAvventuraPage() {
               <p>{avventura.status}</p>
             </div>
           </div>
+
           <img
-            src="../assets/placeholder.jpg"
-            alt="copertina avventura"
+            src={
+              avventura.immagineAvventura
+                ? backendAPI + avventura.immagineAvventura
+                : "/assets/placeholder.jpg"
+            }
+            alt={avventura.titoloAvventura}
             className="w-full rounded-md"
           />
+
           <p className="pt-5">{avventura.descrizioneAvventura}</p>
           <EpisodiPage />
         </>

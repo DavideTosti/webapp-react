@@ -61,11 +61,17 @@ export default function SingoloEpisodioPage() {
               </Link>
               <CancellaEpisodio titoloEpisodio={episodio.titoloEpisodio} />
             </div>
+
             <img
-              src="../../../assets/placeholder.jpg"
-              alt="copertina episodio"
+              src={
+                episodio.immagineEpisodio
+                  ? backendAPI + episodio.immagineEpisodio
+                  : "/assets/placeholder.jpg"
+              }
+              alt={episodio.titoloEpisodio}
               className="w-full rounded-md"
             />
+
             <div className="flex flex-col gap-5 items-start primario">
               <p>{episodio.riassuntoEpisodio}</p>
               <p>{episodio.descrizioneCompletaEpisodio}</p>

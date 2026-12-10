@@ -16,6 +16,8 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
     immagineAvventura: null,
   });
 
+  const [immagineAttuale, setImmagineAttuale] = useState(null);
+
   useEffect(() => {
     async function fetchAvventura() {
       if (avventuraDaAggiornare) {
@@ -33,6 +35,8 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
           status: dati.status,
           immagineAvventura: dati.immagineAvventura,
         });
+
+        setImmagineAttuale(dati.immagineAvventura);
       }
     }
     fetchAvventura();
@@ -53,12 +57,15 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
 
     const metodo = avventuraDaAggiornare ? "PATCH" : "POST";
 
+    const formData = new FormData();
+
+    for (const key in fields) {
+      if (fields[key] !== null) formData.append(key, fields[key]);
+    }
+
     const response = await fetch(url, {
       method: metodo,
-      body: JSON.stringify(fields),
-      headers: {
-        "Content-Type": "application/json",
-      },
+      body: formData,
     });
 
     const dati = await response.json();
@@ -69,7 +76,7 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-8 w-full">
       <div className="flex flex-col gap-2 w-full">
         <label htmlFor="titoloAvventura">Titolo dell'Avventura</label>
         <input
@@ -83,19 +90,45 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
       </div>
       <div className="flex flex-col gap-2 w-full">
         <label htmlFor="immagineAvventura">Immagine dell'Avventura</label>
-        <input
-          type="file"
-          name="immagineAvventura"
-          id="immagineAvventura"
-          className="border border-[#fbb2cb] p-2 rounded-2xl"
-          accept="image/*"
-          onChange={(event) =>
-            setFields((precedenti) => ({
-              ...precedenti,
-              immagineAvventura: event.target.files[0],
-            }))
-          }
-        />
+        <div className="flex flex-row gap-5 items-start">
+          <img
+            src={
+              immagineAttuale
+                ? backendAPI + immagineAttuale
+                : "/assets/placeholder.jpg"
+            }
+            alt={fields.titoloAvventura}
+            className="w-40 rounded-md"
+          />
+          <div className="flex flex-col gap-2">
+            <input
+              type="file"
+              name="immagineAvventura"
+              id="immagineAvventura"
+              className="border border-[#fbb2cb] p-2 rounded-2xl"
+              accept="image/*"
+              onChange={(event) =>
+                setFields((precedenti) => ({
+                  ...precedenti,
+                  immagineAvventura: event.target.files[0],
+                }))
+              }
+            />
+            <button
+              type="button"
+              onClick={() => {
+                setFields((precedenti) => ({
+                  ...precedenti,
+                  immagineAvventura: "",
+                }));
+                setImmagineAttuale(null);
+              }}
+              className="border border-[#fbb2cb] p-2 rounded-2xl"
+            >
+              Rimuovi immagine
+            </button>
+          </div>
+        </div>
       </div>
       <div className="flex flex-col gap-2 w-full">
         <label htmlFor="descrizioneAvventura">Descrizione dell'Avventura</label>

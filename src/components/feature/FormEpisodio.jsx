@@ -17,6 +17,8 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
     immagineEpisodio: null,
   });
 
+  const [immagineAttuale, setImmagineAttuale] = useState(null);
+
   useEffect(() => {
     async function fetchEpisodio() {
       if (episodioDaAggiornare) {
@@ -32,8 +34,10 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
           numeroEpisodio: dati.numeroEpisodio,
           riassuntoEpisodio: dati.riassuntoEpisodio,
           descrizioneCompletaEpisodio: dati.descrizioneCompletaEpisodio,
+          immagineEpisodio: dati.immagineEpisodio,
           linkEpisodio: dati.linkEpisodio,
         });
+        setImmagineAttuale(dati.immagineEpisodio);
       }
     }
     fetchEpisodio();
@@ -54,12 +58,15 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
 
     const metodo = episodioDaAggiornare ? "PATCH" : "POST";
 
+    const formData = new FormData();
+
+    for (const key in fields) {
+      if (fields[key] !== null) formData.append(key, fields[key]);
+    }
+
     const response = await fetch(url, {
       method: metodo,
-      body: JSON.stringify(fields),
-      headers: {
-        "Content-Type": "application/json",
-      },
+      body: formData,
     });
 
     const dati = await response.json();
@@ -69,7 +76,7 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
     navigate(`/avventure/${slugAvventura}/episodi/${nuovoSlug}`);
   };
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-8 w-full">
       <div className="flex flex-row gap-5">
         <div className="flex flex-col gap-2 w-9/10 justify-end">
           <label htmlFor="titoloEpisodio">Titolo dell'Episodio</label>
@@ -82,8 +89,10 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
             onChange={handleChange}
           />
         </div>
+
         <div className="flex flex-col gap-2 w-1/10">
           <label htmlFor="numeroEpisodio">Numero dell'Episodio</label>
+
           <input
             type="number"
             name="numeroEpisodio"
@@ -94,7 +103,48 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
           />
         </div>
       </div>
-
+      <div className="flex flex-col gap-2 w-full">
+        <label htmlFor="immagineEpisodio">Immagine dell'Episodio</label>
+        <div className="flex flex-row gap-5 items-start">
+          <img
+            src={
+              immagineAttuale
+                ? backendAPI + immagineAttuale
+                : "/assets/placeholder.jpg"
+            }
+            alt={fields.titoloAvventura}
+            className="w-40 rounded-md"
+          />
+          <div className="flex flex-col gap-2">
+            <input
+              type="file"
+              name="immagineEpisodio"
+              id="immagineEpisodio"
+              className="border border-[#fbb2cb] p-2 rounded-2xl"
+              accept="image/*"
+              onChange={(event) =>
+                setFields((precedenti) => ({
+                  ...precedenti,
+                  immagineEpisodio: event.target.files[0],
+                }))
+              }
+            />
+            <button
+              type="button"
+              onClick={() => {
+                setFields((precedenti) => ({
+                  ...precedenti,
+                  immagineEpisodio: "",
+                }));
+                setImmagineAttuale(null);
+              }}
+              className="border border-[#fbb2cb] p-2 rounded-2xl"
+            >
+              Rimuovi immagine
+            </button>
+          </div>
+        </div>
+      </div>
       <div className="flex flex-col gap-2 w-full">
         <label htmlFor="riassuntoEpisodio">Riassunto dell'Episodio</label>
         <textarea
