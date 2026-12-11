@@ -9,6 +9,7 @@ import SingoloEpisodioPage from "./pages/episodi/SingoloEpisodioPage";
 import NuovoEpisodioPage from "./pages/episodi/NuovoEpisodioPage";
 import ModificaEpisodioPage from "./pages/episodi/ModificaEpisodioPage";
 import ModificaAvventuraPage from "./pages/avventure/ModificaAvventuraPage";
+import LoginPage from "./pages/LoginPage";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Routes>
         <Route element={<FullPageLayout />}>
           <Route path="/" element={<AboutUsPage />} />
+          <Route path="/taverna" element={<LoginPage />} />
           <Route path="/avventure" element={<AvventurePage />} />
           <Route
             path="/avventure/nuova-avventura"
