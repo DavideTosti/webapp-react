@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 
 export default function FormEpisodio({ episodioDaAggiornare }) {
-  const { isAuthenticated, isLoading } = useAuth0();
+  const { isAuthenticated, isLoading, getAccessTokenSilently } = useAuth0();
   const { slugAvventura, slugEpisodio } = useParams();
 
   const navigate = useNavigate();
@@ -73,10 +73,29 @@ export default function FormEpisodio({ episodioDaAggiornare }) {
       if (fields[key] !== null) formData.append(key, fields[key]);
     }
 
+    const token = await getAccessTokenSilently();
+
     const response = await fetch(url, {
       method: metodo,
       body: formData,
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
+
+    if (!response.ok) {
+      if (response.status === 404) {
+        throw new Error(fields.titoloEpisodio + " non trovato");
+      } else if (response.status === 401) {
+        throw new Error(
+          `Non hai i permessi per  ${episodioDaAggiornare ? "aggiornare" : "creare"} l'episodio`,
+        );
+      } else {
+        throw new Error(
+          `Errore durante ${episodioDaAggiornare ? "l'aggiornamento" : "la creazione"} di ${fields.titoloEpisodio}`,
+        );
+      }
+    }
 
     const dati = await response.json();
 
