@@ -3,8 +3,10 @@ import { useState } from "react";
 import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import { Link } from "react-router";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function AvventurePage() {
+  const { isAuthenticated } = useAuth0();
   //fetch delle avventure
   const [avventure, setAvventure] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -26,14 +28,17 @@ export default function AvventurePage() {
       {/**div contenitore principale */}
 
       {isLoading && <Loader />}
-      <div className="">
-        <Link
-          to={"/avventure/nuova-avventura"}
-          className="testo secondario uppercase underline"
-        >
-          Crea nuova avventura
-        </Link>
-      </div>
+
+      {isAuthenticated && (
+        <div className="">
+          <Link
+            to={"/avventure/nuova-avventura"}
+            className="testo secondario uppercase underline"
+          >
+            Crea nuova avventura
+          </Link>
+        </div>
+      )}
       {/**card per ogni avventura */}
       {avventure.map((avventura) => (
         <card className="flex flex-col items-start gap-5 w-full">

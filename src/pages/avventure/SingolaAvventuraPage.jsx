@@ -6,8 +6,10 @@ import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
 import EpisodiPage from "../episodi/EpisodiPage";
 import CancellaAvventura from "../../components/feature/CancellaAvventura";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingolaAvventuraPage() {
+  const { isAuthenticated } = useAuth0();
   const { slugAvventura } = useParams();
 
   const navigate = useNavigate();
@@ -47,12 +49,14 @@ export default function SingolaAvventuraPage() {
       {error && <Alert type="error">{error}</Alert>}
       {avventura && (
         <>
-          <div>
-            <Link to={`/avventure/${slugAvventura}/modifica-avventura`}>
-              <p>Modifica avventura</p>
-            </Link>
-            <CancellaAvventura titoloAvventura={avventura.titoloAvventura} />
-          </div>
+          {isAuthenticated && (
+            <div>
+              <Link to={`/avventure/${slugAvventura}/modifica-avventura`}>
+                <p>Modifica avventura</p>
+              </Link>
+              <CancellaAvventura titoloAvventura={avventura.titoloAvventura} />
+            </div>
+          )}
           <div className="flex flex-row gap-5 justify-between mb-5 items-end">
             <h2 className="titolo secondario">{avventura.titoloAvventura}</h2>
             <div className="flex flex-row gap-5 items-end underline aside-blue">

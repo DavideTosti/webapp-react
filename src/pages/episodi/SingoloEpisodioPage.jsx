@@ -5,8 +5,10 @@ import { backendAPI } from "../../libs/vars";
 import Loader from "../../components/ui/Loader";
 import Alert from "../../components/ui/Alert";
 import CancellaEpisodio from "../../components/feature/CancellaEpisodio";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function SingoloEpisodioPage() {
+  const { isAuthenticated } = useAuth0();
   const { slugAvventura, slugEpisodio } = useParams();
 
   const navigate = useNavigate();
@@ -53,14 +55,17 @@ export default function SingoloEpisodioPage() {
               <span className="aside-blue">{episodio.numeroEpisodio}. </span>
               {episodio.titoloEpisodio}
             </h2>
-            <div>
-              <Link
-                to={`/avventure/${slugAvventura}/episodi/${slugEpisodio}/modifica-episodio`}
-              >
-                <p>Modifica episodio</p>
-              </Link>
-              <CancellaEpisodio titoloEpisodio={episodio.titoloEpisodio} />
-            </div>
+
+            {isAuthenticated && (
+              <div>
+                <Link
+                  to={`/avventure/${slugAvventura}/episodi/${slugEpisodio}/modifica-episodio`}
+                >
+                  <p>Modifica episodio</p>
+                </Link>
+                <CancellaEpisodio titoloEpisodio={episodio.titoloEpisodio} />
+              </div>
+            )}
 
             <img
               src={

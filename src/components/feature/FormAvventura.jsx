@@ -2,9 +2,11 @@ import { useState } from "react";
 import { backendAPI } from "../../libs/vars";
 import { useNavigate, useParams } from "react-router";
 import { useEffect } from "react";
+import { useAuth0 } from "@auth0/auth0-react";
 
 export default function FormAvventura({ avventuraDaAggiornare }) {
   const { slugAvventura } = useParams();
+  const { isLoading, isAuthenticated } = useAuth0();
 
   const navigate = useNavigate();
 
@@ -41,6 +43,13 @@ export default function FormAvventura({ avventuraDaAggiornare }) {
     }
     fetchAvventura();
   }, [avventuraDaAggiornare, slugAvventura]);
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      navigate("/404");
+      return;
+    }
+  }, [isLoading, isAuthenticated, navigate]);
 
   const handleChange = (event) =>
     setFields((precedenti) => ({
